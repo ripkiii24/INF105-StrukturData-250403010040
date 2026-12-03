@@ -15,3 +15,25 @@ class TestBinaryTree(unittest.TestCase):
         self.assertEqual(self.tree.get_height(self.tree.root), 2)
         self.assertEqual(self.tree.count_nodes(self.tree.root), 6)
         self.assertEqual(self.tree.count_leaves(self.tree.root), 3)
+
+    def test_dfs_traversals(self):
+        self.assertEqual(
+            self.tree.preorder_traversal(self.tree.root),
+            ["A", "B", "D", "E", "C", "F"],
+        )
+        self.assertEqual(
+            self.tree.inorder_traversal(self.tree.root),
+            ["D", "B", "E", "A", "C", "F"],
+        )
+        self.assertEqual(
+            self.tree.postorder_traversal(self.tree.root),
+            ["D", "E", "B", "F", "C", "A"],
+        )
+
+    def test_bfs_traversal(self):
+        self.assertEqual(
+            self.tree.level_order_traversal(),
+            ["A", "B", "C", "D", "E", "F"],
+        )
+
+    
