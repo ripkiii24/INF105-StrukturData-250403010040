@@ -36,3 +36,33 @@ class BinaryTree:
         if node.left is None and node.right is None:
             return 1
         return self.count_leaves(node.left) + self.count_leaves(node.right)
+
+    def preorder_traversal(self, node, result=None):
+        """Penelusuran NLR (Node -> Left -> Right)."""
+        if result is None:
+            result = []
+        if node is not None:
+            result.append(node.data)
+            self.preorder_traversal(node.left, result)
+            self.preorder_traversal(node.right, result)
+        return result
+
+    def inorder_traversal(self, node, result=None):
+        """Penelusuran LNR (Left -> Node -> Right)."""
+        if result is None:
+            result = []
+        if node is not None:
+            self.inorder_traversal(node.left, result)
+            result.append(node.data)
+            self.inorder_traversal(node.right, result)
+        return result
+
+    def postorder_traversal(self, node, result=None):
+        """Penelusuran LRN (Left -> Right -> Node)."""
+        if result is None:
+            result = []
+        if node is not None:
+            self.postorder_traversal(node.left, result)
+            self.postorder_traversal(node.right, result)
+            result.append(node.data)
+        return result
