@@ -1,5 +1,5 @@
 import unittest
-from praktikum_09 import BinaryTree, TreeNode, build_tree_from_traversal
+from praktikum_9 import BinaryTree, TreeNode, build_tree_from_traversal
 
 
 class TestBinaryTree(unittest.TestCase):
