@@ -36,4 +36,22 @@ class TestBinaryTree(unittest.TestCase):
             ["A", "B", "C", "D", "E", "F"],
         )
 
-    
+    def test_tree_reconstruction(self):
+        reconstructed_root = build_tree_from_traversal(
+            ["A", "B", "D", "E", "C", "F"],
+            ["D", "B", "E", "A", "C", "F"],
+        )
+        temp_tree = BinaryTree()
+        temp_tree.root = reconstructed_root
+        self.assertEqual(
+            self.tree.postorder_traversal(self.tree.root),
+            ["D", "E", "B", "F", "C", "A"],
+        )
+        self.assertEqual(
+            temp_tree.postorder_traversal(temp_tree.root),
+            ["D", "E", "B", "F", "C", "A"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
