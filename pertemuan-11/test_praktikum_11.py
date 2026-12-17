@@ -1,5 +1,5 @@
 import unittest
-from praktikum_11 import GraphMatrix, GraphList
+from prakyikum_11 import GraphMatrix, GraphList
 
 
 class TestGraphImplementations(unittest.TestCase):
