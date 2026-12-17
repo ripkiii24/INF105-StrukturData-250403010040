@@ -26,3 +26,8 @@ class LinkedQueue :
     def dequeue(self):
         if self.is_empty():
             raise IndexError ("queue underflow: antrean kosong!")
+        removed_data = self._front.data
+        if self._front is None:
+            self._rear = None
+        self._size -= 1
+        return removed_data        
