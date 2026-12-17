@@ -1,33 +1,38 @@
 class QueueNode:
-    """simpul internal untuk antrean BFS"""
+    """Simpul internal untuk antrean BFS."""
+
     def __init__(self, data):
         self.data = data
-        self.next
+        self.next = None
 
-class LinkedQueue :
-    """implementasi ADT Queue berbasis Linked List dari Scratch"""
+
+class LinkedQueue:
+    """Implementasi ADT Queue berbasis Linked List dari scratch."""
+
     def __init__(self):
-        self._front = None
-        self._rear = None
+        self.front = None
+        self.rear = None
         self._size = 0
 
     def is_empty(self):
-        return self._front is None
+        return self.front is None
 
-    def enqueque (self, data):
-        new_node = QueueNode (data)
+    def enqueue(self, data):
+        new_node = QueueNode(data)
         if self.is_empty():
-            self._front = new_node
+            self.front = new_node
+            self.rear = new_node
         else:
-            self._rear.next = new_node
-        self._rear = new_node
+            self.rear.next = new_node
+            self.rear = new_node
         self._size += 1
 
     def dequeue(self):
         if self.is_empty():
-            raise IndexError ("queue underflow: antrean kosong!")
-        removed_data = self._front.data
-        if self._front is None:
-            self._rear = None
+            raise IndexError("Queue Underflow: Antrean kosong!")
+        removed_data = self.front.data
+        self.front = self.front.next
+        if self.front is None:
+            self.rear = None
         self._size -= 1
-        return removed_data        
+        return removed_data

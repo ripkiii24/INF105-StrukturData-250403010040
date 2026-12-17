@@ -5,7 +5,7 @@
 - **Kelas:** kelas B
 
 ## Hasil Eksekusi & Pengujian Unit Test
-*(Tempel screenshot terminal `python praktikum_11.py` dan `python -m unittest test_praktikum_11.py` di sini)*
+![alt text](<Screenshot (72).png>) ![alt text](<Screenshot (71).png>)` 
 
 ## Jawaban Pertanyaan Analisis
 
